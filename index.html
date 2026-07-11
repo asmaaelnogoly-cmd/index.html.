@@ -1,1 +1,38 @@
+// 1. قسم الإدارة (Admin)
+function loginAdmin(password) {
+    if (password === "1122") {
+        // تحويل لصفحة الإدارة وتفعيل صلاحيات إضافة الأسئلة
+        window.location.href = "admin.html";
+    } else {
+        alert("كلمة سر الإدارة خاطئة!");
+    }
+}
+
+// 2. قسم المراجعة (Reviewer)
+function loginReviewer(password, reviewerName) {
+    if (password === "2468" && reviewerName.trim().split(" ").length >= 3) {
+        // حفظ اسم المراجع والدخول لصفحة المراجعة
+        localStorage.setItem("reviewerName", reviewerName);
+        window.location.href = "reviewer.html";
+        // هنا يتم جلب الامتحانات التي لم تراجع (status == 'unreviewed')
+        // وعرض الإجابات الصحيحة والخاطئة للمراجع فقط
+    } else {
+        alert("تأكد من كلمة السر أو كتابة الاسم ثلاثياً!");
+    }
+}
+
+// 3. قسم الطالب (Student Exam & Result)
+function checkStudentCode(studentCode) {
+    // التحقق من قاعدة البيانات لو الكود دخل قبل كده (مرة واحدة فقط)
+    if (hasTakenExam(studentCode)) {
+        alert("عذراً، هذا الكود تم استخدامه مسبقاً! لا يمكن الدخول مرتين.");
+    } else {
+        window.location.href = `exam.html?code=${studentCode}`;
+    }
+}
+
+function viewResult(studentCode) {
+    // الطالب يدخل كوده لرؤية حالته (ناجح/راسب أو تم التصحيح) بدون رؤية الدرجة الرقمية
+    showStatusOnly(studentCode); 
+}
 
