@@ -6,7 +6,7 @@
 <title>نظام امتحانات - مدرسة النحولي</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; min-height: 100vh; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; min-height: 100vh; padding-bottom: 50px; }
 .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
 
 /* Login Section */
@@ -33,358 +33,183 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; min-hei
 .logout-btn { background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; }
 .logout-btn:hover { background: #c0392b; }
 
-/* Tabs */
-.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-.tab-btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; background: #ecf0f1; color: #2c3e50; font-size: 14px; font-weight: bold; }
-.tab-btn.active { background: #3498db; color: white; }
-.tab-btn:hover { background: #bdc3c7; }
-.tab-btn.active:hover { background: #2980b9; }
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
-/* Tables */
-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
-th, td { padding: 10px; text-align: right; border-bottom: 1px solid #ddd; }
-th { background: #3498db; color: white; }
-tr:hover { background: #f5f5f5; }
-
-/* Forms */
-.form-group { margin-bottom: 15px; }
+/* Forms & UI Elements */
+.form-group { margin-bottom: 15px; text-align: right; }
 .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; }
-.form-group textarea { min-height: 80px; resize: vertical; }
-.btn-primary { background: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
-.btn-primary:hover { background: #2980b9; }
-.btn-success { background: #27ae60; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
-.btn-success:hover { background: #219a52; }
-.btn-danger { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; }
-.btn-danger:hover { background: #c0392b; }
-.btn-warning { background: #f39c12; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; }
-
-/* Cards */
-.card { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-right: 4px solid #3498db; }
-.card h3 { margin-bottom: 10px; color: #2c3e50; }
-
-/* Stats */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
-.stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; }
-.stat-card h3 { font-size: 28px; margin-bottom: 5px; }
-.stat-card p { font-size: 14px; opacity: 0.9; }
-
-/* Exam Taking */
-.exam-container { display: none; background: white; border-radius: 16px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-.timer { position: fixed; top: 20px; left: 20px; background: #e74c3c; color: white; padding: 15px 25px; border-radius: 12px; font-size: 24px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-.timer.warning { background: #f39c12; }
-.timer.danger { background: #e74c3c; animation: pulse 1s infinite; }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-
-.question-card { background: #f8f9fa; border-radius: 12px; padding: 25px; margin-bottom: 20px; }
-.question-card h3 { color: #2c3e50; margin-bottom: 15px; font-size: 18px; }
-.options { display: flex; flex-direction: column; gap: 10px; }
-.option { display: flex; align-items: center; padding: 15px; background: white; border: 2px solid #ddd; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
-.option:hover { border-color: #3498db; background: #ebf5fb; }
-.option.selected { border-color: #3498db; background: #ebf5fb; }
-.option input { margin-left: 10px; }
-
-.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
-.question-dots { display: flex; justify-content: center; gap: 8px; margin: 20px 0; flex-wrap: wrap; }
-.dot { width: 35px; height: 35px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: bold; }
-.dot.answered { background: #27ae60; color: white; }
-.dot.current { background: #3498db; color: white; }
-
-/* Results */
-.result-display { text-align: center; padding: 40px; }
-.result-display h1 { font-size: 48px; margin-bottom: 20px; }
-.result-display.pass { color: #27ae60; }
-.result-display.fail { color: #e74c3c; }
-
-/* Review */
-.review-item { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 15px; }
-.review-item.correct { border-right: 4px solid #27ae60; }
-.review-item.wrong { border-right: 4px solid #e74c3c; }
-.review-item h4 { margin-bottom: 10px; }
-.review-answer { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
-.review-answer span { padding: 5px 15px; border-radius: 6px; font-size: 14px; }
-.correct-ans { background: #d4edda; color: #155724; }
-.student-ans { background: #f8d7da; color: #721c24; }
-.student-ans.right { background: #d4edda; color: #155724; }
-
-/* Modal */
-.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
-.modal-overlay.show { display: flex; }
-.modal { background: white; border-radius: 16px; padding: 30px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.modal-header h2 { color: #2c3e50; }
-.close-modal { background: none; border: none; font-size: 24px; cursor: pointer; color: #7f8c8d; }
-
-/* Codes display */
-.codes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 15px; }
-.code-item { background: #ecf0f1; padding: 10px; border-radius: 8px; text-align: center; font-family: monospace; font-size: 14px; }
-.code-item.used { background: #e74c3c; color: white; text-decoration: line-through; }
-
-.alert { padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-.alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-.alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; }
+.btn-primary { background: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.review-item { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 15px; text-align: right; border-right: 4px solid #f39c12; }
+.review-item.correct { border-right-color: #27ae60; }
+.review-item.wrong { border-right-color: #e74c3c; }
+.badge { padding: 4px 10px; border-radius: 4px; color: white; font-size: 12px; display: inline-block; margin-top: 5px;}
+.badge.correct { background: #27ae60; }
+.badge.wrong { background: #e74c3c; }
 .hidden { display: none !important; }
-
-/* Subject selector */
-.subject-selector { display: flex; gap: 15px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
-.subject-btn { padding: 15px 30px; border: 2px solid #ddd; border-radius: 12px; background: white; cursor: pointer; font-size: 16px; font-weight: bold; transition: all 0.3s; }
-.subject-btn:hover { border-color: #3498db; background: #ebf5fb; }
-.subject-btn.active { border-color: #3498db; background: #3498db; color: white; }
-.subject-btn.religion { border-color: #27ae60; }
-.subject-btn.religion.active { background: #27ae60; border-color: #27ae60; }
-.subject-btn.math { border-color: #e74c3c; }
-.subject-btn.math.active { background: #e74c3c; border-color: #e74c3c; }
-
-/* Student DB Table */
-.student-db-table { font-size: 13px; }
-.student-db-table th { background: #2c3e50; }
-.student-db-table td { padding: 8px; }
-
-@media (max-width: 768px) {
-  .login-card { width: 100%; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .timer { font-size: 18px; padding: 10px 15px; }
-  .review-answer { flex-direction: column; }
-}
 </style>
-<base target="_blank">
 </head>
 <body>
 
 <div class="container">
-  <h1 style="text-align:center; color:#2c3e50; margin:20px 0;">📚 نظام امتحانات مدرسة النحولي</h1>
+    <h1 style="text-align: center; color: #2c3e50; margin-top: 20px;">نظام امتحانات التربية الدينية الإسلامية</h1>
+    <p style="text-align: center; color: #7f8c8d;">الصف السادس الابتدائي - مدرسة النحولي</p>
 
-  <!-- Login Section -->
-  <div id="loginSection" class="login-section">
-    <div class="login-card admin">
-      <h2>⚙️ قسم الإدارة</h2>
-      <p style="color:#7f8c8d; margin-bottom:15px;">إدارة الامتحانات والأسئلة</p>
-      <input type="password" id="adminPass" placeholder="كلمة المرور">
-      <button onclick="loginAdmin()">دخول</button>
-    </div>
-    <div class="login-card review">
-      <h2>✅ قسم المراجعة</h2>
-      <p style="color:#7f8c8d; margin-bottom:15px;">مراجعة إجابات الطلاب</p>
-      <input type="password" id="reviewPass" placeholder="كلمة المرور">
-      <button onclick="loginReview()">دخول</button>
-    </div>
-    <div class="login-card student">
-      <h2>📝 دخول الامتحان</h2>
-      <p style="color:#7f8c8d; margin-bottom:15px;">أدخل الرقم السري</p>
-      <input type="text" id="studentSecret" placeholder="الرقم السري">
-      <button onclick="loginStudent()">دخول</button>
-    </div>
-    <div class="login-card result">
-      <h2>📊 الاستعلام عن النتيجة</h2>
-      <p style="color:#7f8c8d; margin-bottom:15px;">أدخل الكود</p>
-      <input type="text" id="resultCodeInput" placeholder="الكود">
-      <button onclick="showResult()">عرض النتيجة</button>
-    </div>
-  </div>
+    <!-- 1. واجهة تسجيل الدخول للأقسام الأربعة -->
+    <div id="loginSection" class="login-section">
+        <!-- كارت الإدارة -->
+        <div class="login-card admin">
+            <h2>قسم الإدارة</h2>
+            <p>إضافة الأسئلة والتحكم</p>
+            <input type="password" id="adminPass" placeholder="كلمة السر">
+            <button onclick="loginAdmin()">دخول الإدارة</button>
+        </div>
 
-  <!-- Admin Dashboard -->
-  <div id="adminDashboard" class="dashboard">
-    <div class="dashboard-header">
-      <h2>⚙️ لوحة تحكم الإدارة</h2>
-      <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card"><h3 id="statExams">0</h3><p>الامتحانات</p></div>
-      <div class="stat-card"><h3 id="statQuestions">0</h3><p>الأسئلة</p></div>
-      <div class="stat-card"><h3 id="statStudents">0</h3><p>الطلاب</p></div>
-      <div class="stat-card"><h3 id="statResults">0</h3><p>النتائج</p></div>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('examsTab', this)">الامتحانات</button>
-      <button class="tab-btn" onclick="switchTab('questionsTab', this)">الأسئلة</button>
-      <button class="tab-btn" onclick="switchTab('studentsDbTab', this)">قاعدة الطلاب</button>
-      <button class="tab-btn" onclick="switchTab('resultsTab', this)">النتائج</button>
-    </div>
-    <div id="examsTab" class="tab-content active">
-      <div class="subject-selector">
-        <button class="subject-btn religion active" onclick="setAdminSubject('religion', this)">🕌 ديني</button>
-        <button class="subject-btn math" onclick="setAdminSubject('math', this)">🔢 رياضة</button>
-      </div>
-      <button class="btn-success" onclick="openModal('examModal')">+ إضافة امتحان</button>
-      <div id="examsList"></div>
-    </div>
-    <div id="questionsTab" class="tab-content">
-      <div class="subject-selector">
-        <button class="subject-btn religion active" onclick="setAdminSubject('religion', this)">🕌 ديني</button>
-        <button class="subject-btn math" onclick="setAdminSubject('math', this)">🔢 رياضة</button>
-      </div>
-      <button class="btn-success" onclick="openModal('questionModal')">+ إضافة سؤال</button>
-      <div id="questionsList"></div>
-    </div>
-    <div id="studentsDbTab" class="tab-content">
-      <div id="studentsDbList"></div>
-    </div>
-    <div id="resultsTab" class="tab-content">
-      <div id="resultsList"></div>
-    </div>
-  </div>
+        <!-- كارت المراجعة -->
+        <div class="login-card review">
+            <h2>قسم المراجعة</h2>
+            <p>مراجعة إجابات الطلاب</p>
+            <input type="text" id="reviewerName" placeholder="الاسم ثلاثياً">
+            <input type="password" id="reviewerPass" placeholder="كلمة السر">
+            <button onclick="loginReviewer()">دخول المراجع</button>
+        </div>
 
-  <!-- Review Dashboard -->
-  <div id="reviewDashboard" class="dashboard">
-    <div class="dashboard-header">
-      <h2>✅ قسم المراجعة</h2>
-      <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
-    </div>
-    <div class="subject-selector">
-      <button class="subject-btn religion active" onclick="setReviewSubject('religion', this)">🕌 ديني</button>
-      <button class="subject-btn math" onclick="setReviewSubject('math', this)">🔢 رياضة</button>
-    </div>
-    <div class="form-group">
-      <label>ابحث عن الطالب (الاسم الثلاثي):</label>
-      <input type="text" id="searchStudentName" placeholder="أدخل اسم الطالب">
-      <button class="btn-primary" onclick="searchStudent()" style="margin-top:10px;">بحث</button>
-    </div>
-    <div id="reviewResults"></div>
-  </div>
+        <!-- كارت الطالب للامتحان -->
+        <div class="login-card student">
+            <h2>دخول الامتحان</h2>
+            <p>ادخل كود الطالب المخصص لك</p>
+            <input type="text" id="studentCode" placeholder="كود الطالب">
+            <button onclick="startExam()">ابدأ الامتحان</button>
+        </div>
 
-  <!-- Student Info Form -->
-  <div id="studentInfoForm" class="exam-container">
-    <h2 style="text-align:center; margin-bottom:20px;">📝 تأكيد معلومات الطالب</h2>
-    <div class="card">
-      <p><strong>الاسم:</strong> <span id="confirmName"></span></p>
-      <p><strong>المرحلة:</strong> <span id="confirmStage"></span></p>
-      <p><strong>الصف:</strong> <span id="confirmGrade"></span></p>
-      <p><strong>الامتحان:</strong> <span id="confirmExam"></span></p>
+        <!-- كارت النتيجة -->
+        <div class="login-card result">
+            <h2>نتائج الطلاب</h2>
+            <p>استعلم عن حالتك بالكود</p>
+            <input type="text" id="resultCode" placeholder="كود الطالب">
+            <button onclick="viewResult()">عرض النتيجة</button>
+        </div>
     </div>
-    <div style="text-align:center; margin-top:20px;">
-      <button class="btn-success" onclick="startExam()">بدء الامتحان</button>
-      <button class="btn-danger" onclick="logout()" style="margin-right:10px;">إلغاء</button>
-    </div>
-  </div>
 
-  <!-- Exam Taking -->
-  <div id="examTaking" class="exam-container">
-    <div class="timer" id="examTimer">00:00</div>
-    <h2 id="examTitle" style="text-align:center; margin-bottom:10px;"></h2>
-    <div class="question-dots" id="questionDots"></div>
-    <div id="questionsContainer"></div>
-    <div class="nav-buttons">
-      <button class="btn-primary" id="prevBtn" onclick="prevQuestion()">السابق</button>
-      <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">التالي</button>
+    <!-- 2. لوحة تحكم الإدارة -->
+    <div id="adminDashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h2>لوحة تحكم الإدارة (صلاحيات كاملة)</h2>
+            <button class="logout-btn" onclick="logout()">خروج</button>
+        </div>
+        <div class="form-group">
+            <label>نص سؤال الدين الجديد:</label>
+            <input type="text" id="newQuestion" placeholder="مثال: ما هي أول هجرة في الإسلام؟">
+        </div>
+        <div class="form-group">
+            <label>الإجابة الصحيحة:</label>
+            <input type="text" id="correctAnswer" placeholder="الإجابة الصحيحة الحرفية">
+        </div>
+        <button class="btn-primary" onclick="addQuestion()">حفظ وإضافة السؤال للبنك</button>
+        <div id="adminInfo" style="margin-top:20px; color:#555;"></div>
     </div>
-    <div style="text-align:center; margin-top:20px;">
-      <button class="btn-success" onclick="submitExam()">تسليم الامتحان</button>
-    </div>
-  </div>
 
-  <!-- Result Display -->
-  <div id="resultDisplay" class="exam-container">
-    <div class="result-display" id="resultContent"></div>
-    <div style="text-align:center;">
-      <button class="btn-primary" onclick="logout()">العودة للرئيسية</button>
+    <!-- 3. لوحة المراجع -->
+    <div id="reviewerDashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h2 id="reviewerWelcome">أهلاً بك أيها المراجع</h2>
+            <button class="logout-btn" onclick="logout()">خروج</button>
+        </div>
+        <h3>الامتحانات التي لم تُراجع بعد:</h3>
+        <div id="unreviewedContainer" style="margin-top: 15px;"></div>
     </div>
-  </div>
-</div>
 
-<!-- Exam Modal -->
-<div class="modal-overlay" id="examModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>إضافة امتحان جديد</h2>
-      <button class="close-modal" onclick="closeModal('examModal')">&times;</button>
+    <!-- 4. واجهة تقديم الامتحان للطالب -->
+    <div id="examDashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h2>امتحان الدين الجاري حالياً</h2>
+            <span id="currentStudentCode" style="font-weight:bold; color:#3498db;"></span>
+        </div>
+        <div id="questionsForm"></div>
+        <button class="btn-primary" style="background:#27ae60; margin-top:20px;" onclick="submitExam()">تسليم الإجابات وإنهاء الاختبار</button>
     </div>
-    <div class="form-group">
-      <label>المادة:</label>
-      <select id="newExamSubject">
-        <option value="religion">ديني</option>
-        <option value="math">رياضة</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>اسم الامتحان:</label>
-      <input type="text" id="newExamName" placeholder="مثال: امتحان التوحيد">
-    </div>
-    <div class="form-group">
-      <label>المدة (بالدقائق):</label>
-      <input type="number" id="newExamDuration" value="30" min="5">
-    </div>
-    <div class="form-group">
-      <label>عدد الأسئلة:</label>
-      <input type="number" id="newExamQuestions" value="10" min="1">
-    </div>
-    <button class="btn-success" onclick="addExam()">حفظ الامتحان</button>
-  </div>
-</div>
 
-<!-- Question Modal -->
-<div class="modal-overlay" id="questionModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>إضافة سؤال جديد</h2>
-      <button class="close-modal" onclick="closeModal('questionModal')">&times;</button>
+    <!-- 5. واجهة عرض النتيجة للطالب -->
+    <div id="resultDashboard" class="dashboard" style="text-align: center;">
+        <div class="dashboard-header">
+            <h2>نتيجة الاستعلام عن الكود</h2>
+            <button class="logout-btn" onclick="logout()">إغلاق</button>
+        </div>
+        <div id="resultOutput" style="font-size: 22px; margin: 30px 0; font-weight: bold;"></div>
     </div>
-    <div class="form-group">
-      <label>المادة:</label>
-      <select id="questionSubject" onchange="updateQuestionExamSelect()">
-        <option value="religion">ديني</option>
-        <option value="math">رياضة</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>الامتحان:</label>
-      <select id="questionExam"></select>
-    </div>
-    <div class="form-group">
-      <label>نص السؤال:</label>
-      <textarea id="newQuestionText" placeholder="اكتب السؤال هنا..."></textarea>
-    </div>
-    <div class="form-group">
-      <label>الخيار أ:</label>
-      <input type="text" id="optA" placeholder="الخيار الأول">
-    </div>
-    <div class="form-group">
-      <label>الخيار ب:</label>
-      <input type="text" id="optB" placeholder="الخيار الثاني">
-    </div>
-    <div class="form-group">
-      <label>الخيار ج:</label>
-      <input type="text" id="optC" placeholder="الخيار الثالث">
-    </div>
-    <div class="form-group">
-      <label>الخيار د:</label>
-      <input type="text" id="optD" placeholder="الخيار الرابع">
-    </div>
-    <div class="form-group">
-      <label>الإجابة الصحيحة:</label>
-      <select id="correctAnswer">
-        <option value="0">أ</option>
-        <option value="1">ب</option>
-        <option value="2">ج</option>
-        <option value="3">د</option>
-      </select>
-    </div>
-    <button class="btn-success" onclick="addQuestion()">حفظ السؤال</button>
-  </div>
 </div>
 
 <script>
-// ===================== STUDENTS DATABASE =====================
-var studentsDB = [
-  { secret: "2460", code: "OM11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "عمر رجب النحولي" },
-  { secret: "2461", code: "AS11", stage: "الإعدادية", grade: "الأول الإعدادي", name: "أسيل محمد النحولي" },
-  { secret: "2462", code: "AS22", stage: "الثانوية", grade: "الثاني الثانوي", name: "أسماء محمد النحولي" },
-  { secret: "2463", code: "Mh11", stage: "الثانوية", grade: "الثالث الثانوي", name: "محمود رجب النحولي" },
-  { secret: "2464", code: "Ab11", stage: "الثانوية", grade: "الثالث الثانوي", name: "عبد العظيم" },
-  { secret: "2465", code: "MM11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد محمود العزب" },
-  { secret: "2466", code: "Me11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد هاني عبد العال" },
-  { secret: "2467", code: "Be11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "بلال محمد عبد العزيز" },
-  { secret: "2468", code: "MS11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "مصطفى متولي الشربيني" },
-  { secret: "2469", code: "Mk22", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمود كريم أبو المجد" },
-  { secret: "2470", code: "MR11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد رزق شحاته" },
-  { secret: "2471", code: "Fe11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "فتوح مأمون" },
-  { secret: "2472", code: "No11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "نور طارق الزعفراني" },
-  { secret: "2473", code: "MS22", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد سامح أبو ليله" },
-  { secret: "2474", code: "At11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "أحمد خالد عبد الفتاح" },
-  { secret: "2475", code: "AM11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "أحمد محمود العزب" },
-  { secret: "2476", code: "MA11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "معاذ أحمد حجاب" },
-  { secret: "2477", code: "AL11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "علي حسن خيار" },
-  { secret: "2478", code: "ZA11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "زياد السيد خالد" },
-  { secret: "2479
+// إعداد قاعدة بيانات وهمية محلية إذا كانت فارغة لتشغيل النظام فوراً
+if(!localStorage.getItem("questions")) {
+    localStorage.setItem("questions", JSON.stringify([
+        { id: 1, text: "ما هي السورة التي تسمى عروس القرآن؟", correct: "الرحمن" },
+        { id: 2, text: "كم عدد أركان الإسلام؟", correct: "5" }
+    ]));
+}
+if(!localStorage.getItem("submissions")) { localStorage.setItem("submissions", JSON.stringify([])); }
+if(!localStorage.getItem("usedCodes")) { localStorage.setItem("usedCodes", JSON.stringify([])); }
+
+// متغيرات تتبع الحالة الحالية للمستخدم المتفاعل
+let activeStudentCode = "";
+
+// 1. منطق الإدارة
+function loginAdmin() {
+    let pass = document.getElementById("adminPass").value;
+    if(pass === "1122") {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        updateAdminView();
+    } else {
+        alert("كلمة سر الإدارة خاطئة! (1122)");
+    }
+}
+
+function addQuestion() {
+    let qText = document.getElementById("newQuestion").value.trim();
+    let qAns = document.getElementById("correctAnswer").value.trim();
+    if(!qText || !qAns) return alert("من فضلك املأ حقول السؤال والإجابة");
+    
+    let questions = JSON.parse(localStorage.getItem("questions"));
+    questions.push({ id: Date.now(), text: qText, correct: qAns });
+    localStorage.setItem("questions", JSON.stringify(questions));
+    
+    alert("تم إضافة سؤال الدين بنجاح!");
+    document.getElementById("newQuestion").value = "";
+    document.getElementById("correctAnswer").value = "";
+    updateAdminView();
+}
+
+function updateAdminView() {
+    let questions = JSON.parse(localStorage.getItem("questions"));
+    let subs = JSON.parse(localStorage.getItem("submissions"));
+    document.getElementById("adminInfo").innerHTML = `<b>إجمالي الأسئلة بالبنك:</b> ${questions.length} سؤال | <b>إجمالي الإمتحانات المرفوعة:</b> ${subs.length}`;
+}
+
+// 2. منطق المراجعة
+function loginReviewer() {
+    let name = document.getElementById("reviewerName").value.trim();
+    let pass = document.getElementById("reviewerPass").value;
+    let nameWords = name.split(/\s+/).filter(w => w.length > 0);
+
+    if (pass !== "2468") {
+        return alert("كلمة سر المراجعة خاطئة! (2468)");
+    }
+    if (nameWords.length < 3) {
+        return alert("يجب كتابة اسمك ثلاثياً للمراجعة والاعتماد الجنائي للورقة!");
+    }
+
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("reviewerDashboard").style.display = "block";
+    document.getElementById("reviewerWelcome").innerText = `المراجع المعتمد: ${name}`;
+    loadUnreviewedExams();
+}
+
+function loadUnreviewedExams() {
+    let subs = JSON.parse(localStorage.getItem("submissions"));
+    let container = document.getElementById("unreviewedContainer");
+    container.innerHTML = "";
+    
+    // فلترة الإمتحانات التي لم تراجع بعد (Status: unreviewed)
+    let unreviewed = subs.filter(s => s.status === "unreviewed");
+    
+    if(unreviewed.length === 0) {
+  
