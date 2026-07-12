@@ -3,317 +3,388 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نظام امتحانات دينية - الصف السادس الابتدائي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>نظام امتحانات - مدرسة النحولي</title>
 <style>
-:root{--p:#1a5f2a;--pl:#2d8a3e;--pd:#0d3d17;--a:#c9a84c;--al:#e8d5a3;--bg:#f5f0e8;--c:#fff;--t:#2c3e2d;--tl:#5a7a5c;--d:#c0392b;--s:#27ae60;--w:#e67e22;--sh:0 4px 20px rgba(0,0,0,0.08);--shl:0 10px 40px rgba(0,0,0,0.12);}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;direction:rtl}
-.landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pd) 0%,var(--p) 50%,var(--pl) 100%);position:relative;overflow:hidden}
-.landing::before{content:'';position:absolute;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:50px 50px;animation:fl 20s linear infinite}
-@keyframes fl{0%{transform:translate(0,0)}100%{transform:translate(-50px,-50px)}}
-.landing-content{text-align:center;z-index:1;padding:2rem}
-.landing h1{font-size:3rem;font-weight:800;color:#fff;margin-bottom:0.5rem;text-shadow:2px 2px 10px rgba(0,0,0,0.3)}
-.landing .subtitle{font-size:1.3rem;color:var(--al);margin-bottom:3rem}
-.landing .school-name{font-size:1rem;color:rgba(255,255,255,0.7);margin-bottom:2rem;letter-spacing:2px}
-.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:900px;width:100%;margin-top:2rem}
-.portal-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:2rem 1.5rem;cursor:pointer;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);text-align:center;color:#fff}
-.portal-card:hover{background:rgba(255,255,255,0.2);transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
-.portal-icon{font-size:3rem;margin-bottom:1rem;display:block}
-.portal-card h3{font-size:1.3rem;font-weight:700;margin-bottom:0.5rem}
-.portal-card p{font-size:0.9rem;opacity:0.8}
-.portal-card.admin{border-top:4px solid #e74c3c}
-.portal-card.review{border-top:4px solid var(--a)}
-.portal-card.student{border-top:4px solid #3498db}
-.portal-card.result{border-top:4px solid #9b59b6}
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:1000}
-.modal-overlay.active{display:flex}
-.modal{background:var(--c);border-radius:24px;padding:2.5rem;width:90%;max-width:420px;box-shadow:var(--shl);position:relative}
-.modal-close{position:absolute;top:1rem;left:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--tl);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-.modal-close:hover{background:#f0f0f0;color:var(--d)}
-.modal h2{text-align:center;margin-bottom:0.3rem;color:var(--pd);font-size:1.5rem}
-.modal .modal-subtitle{text-align:center;color:var(--tl);font-size:0.9rem;margin-bottom:1.5rem}
-.input-group{margin-bottom:1.2rem}
-.input-group label{display:block;margin-bottom:0.5rem;font-weight:600;color:var(--t);font-size:0.95rem}
-.input-group input,.input-group select{width:100%;padding:0.9rem 1rem;border:2px solid #e0e0e0;border-radius:12px;font-family:'Cairo',sans-serif;font-size:1rem;transition:all 0.3s;background:#fafafa}
-.input-group input:focus,.input-group select:focus{outline:none;border-color:var(--p);background:#fff;box-shadow:0 0 0 4px rgba(26,95,42,0.1)}
-.btn{width:100%;padding:0.9rem;border:none;border-radius:12px;font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:0.5rem}
-.btn-primary{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(26,95,42,0.3)}
-.btn-danger{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff}
-.btn-warning{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff}
-.btn-success{background:linear-gradient(135deg,#27ae60,#219a52);color:#fff}
-.btn-secondary{background:#ecf0f1;color:var(--t)}
-.btn-sm{padding:0.5rem 1rem;font-size:0.9rem;width:auto}
-.error-msg{background:#fde8e8;color:var(--d);padding:0.8rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:0.9rem;display:none;align-items:center;gap:0.5rem;border-right:4px solid var(--d)}
-.error-msg.show{display:flex}
-.dashboard{display:none;min-height:100vh}
-.dashboard.active{display:block}
-.topbar{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--sh);position:sticky;top:0;z-index:100}
-.topbar .logo{font-size:1.3rem;font-weight:800}
-.topbar .user-info{display:flex;align-items:center;gap:1rem}
-.topbar .user-badge{background:rgba(255,255,255,0.2);padding:0.4rem 1rem;border-radius:20px;font-size:0.85rem;font-weight:600}
-.topbar .logout-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.4rem 1rem;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600;transition:all 0.3s}
-.topbar .logout-btn:hover{background:rgba(255,255,255,0.25)}
-.main-content{padding:2rem;max-width:1200px;margin:0 auto}
-.page-title{font-size:1.8rem;font-weight:800;color:var(--pd);margin-bottom:0.3rem}
-.page-desc{color:var(--tl);margin-bottom:2rem}
-.card{background:var(--c);border-radius:16px;padding:1.5rem;box-shadow:var(--sh);margin-bottom:1.5rem}
-.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;padding-bottom:0.8rem;border-bottom:2px solid #f0f0f0}
-.card-header h3{font-size:1.2rem;color:var(--pd);display:flex;align-items:center;gap:0.5rem}
-.tabs{display:flex;gap:0.5rem;margin-bottom:1.5rem;background:#f0f0f0;padding:0.4rem;border-radius:12px}
-.tab-btn{flex:1;padding:0.7rem 1rem;border:none;background:transparent;font-family:'Cairo',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;border-radius:8px;transition:all 0.3s;color:var(--tl)}
-.tab-btn.active{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.tab-content{display:none}
-.tab-content.active{display:block}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.form-grid .input-group.full-width{grid-column:1/-1}
-.options-container{display:flex;flex-direction:column;gap:0.8rem}
-.option-row{display:flex;align-items:center;gap:0.8rem;background:#f8f9fa;padding:0.8rem 1rem;border-radius:10px;border:2px solid transparent;transition:all 0.3s}
-.option-row:hover{border-color:var(--pl)}
-.option-row input[type="radio"]{width:20px;height:20px;accent-color:var(--p);cursor:pointer}
-.option-row input[type="text"]{flex:1;border:none;background:transparent;font-family:'Cairo',sans-serif;font-size:1rem;padding:0.3rem}
-.option-row input[type="text"]:focus{outline:none;background:#fff;border-radius:6px;padding:0.3rem 0.5rem}
-.option-label{font-weight:700;color:var(--p);min-width:30px}
-table{width:100%;border-collapse:collapse;margin-top:1rem}
-th,td{padding:0.9rem 1rem;text-align:right;border-bottom:1px solid #eee}
-th{background:#f8f9fa;font-weight:700;color:var(--pd);font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px}
-tr:hover{background:#f8f9fa}
-.badge{padding:0.3rem 0.7rem;border-radius:20px;font-size:0.8rem;font-weight:700}
-.badge-success{background:#d4edda;color:#155724}
-.badge-warning{background:#fff3cd;color:#856404}
-.badge-info{background:#d1ecf1;color:#0c5460}
-.badge-danger{background:#f8d7da;color:#721c24}
-.action-btns{display:flex;gap:0.4rem}
-.action-btn{width:32px;height:32px;border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all 0.2s}
-.action-btn.edit{background:#e3f2fd;color:#1976d2}
-.action-btn.delete{background:#ffebee;color:#c62828}
-.action-btn.view{background:#e8f5e9;color:#2e7d32}
-.action-btn:hover{transform:scale(1.1)}
-.empty-state{text-align:center;padding:3rem;color:var(--tl)}
-.empty-state .icon{font-size:4rem;margin-bottom:1rem;opacity:0.5}
-.exam-container{max-width:800px;margin:0 auto}
-.exam-header{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;padding:2rem;border-radius:16px;margin-bottom:2rem;text-align:center;box-shadow:var(--sh)}
-.exam-header h2{font-size:1.5rem;margin-bottom:0.5rem}
-.exam-meta{display:flex;justify-content:center;gap:2rem;margin-top:1rem;font-size:0.95rem}
-.exam-meta span{display:flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.15);padding:0.4rem 1rem;border-radius:20px}
-.timer{position:fixed;top:80px;left:2rem;background:var(--c);padding:1rem 1.5rem;border-radius:12px;box-shadow:var(--shl);z-index:50;text-align:center;border:2px solid var(--p)}
-.timer-label{font-size:0.8rem;color:var(--tl);font-weight:600}
-.timer-value{font-size:1.8rem;font-weight:800;color:var(--p);font-family:monospace}
-.timer.warning{border-color:var(--w)}
-.timer.warning .timer-value{color:var(--w)}
-.timer.danger{border-color:var(--d);animation:pu 1s infinite}
-.timer.danger .timer-value{color:var(--d)}
-@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.question-card{background:var(--c);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:var(--sh);border-right:4px solid var(--p);transition:all 0.3s}
-.question-card:hover{box-shadow:var(--shl);transform:translateX(-4px)}
-.question-number{display:inline-block;background:var(--p);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:1rem}
-.question-text{font-size:1.15rem;font-weight:600;margin-bottom:1.5rem;line-height:1.8;color:var(--t)}
-.answer-options{display:flex;flex-direction:column;gap:0.8rem}
-.answer-option{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:#f8f9fa;border:2px solid #e0e0e0;border-radius:12px;cursor:pointer;transition:all 0.3s}
-.answer-option:hover{border-color:var(--pl);background:#f0f7f1}
-.answer-option.selected{border-color:var(--p);background:#e8f5e9}
-.answer-option input[type="radio"]{width:22px;height:22px;accent-color:var(--p);cursor:pointer}
-.answer-option label{flex:1;cursor:pointer;font-size:1rem}
-.exam-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:2px solid #eee}
-.question-dots{display:flex;gap:0.5rem;flex-wrap:wrap}
-.q-dot{width:36px;height:36px;border-radius:50%;border:2px solid #ddd;background:#fff;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.3s}
-.q-dot.answered{background:var(--p);color:#fff;border-color:var(--p)}
-.q-dot.current{border-color:var(--a);box-shadow:0 0 0 3px rgba(201,168,76,0.3)}
-.review-search{display:flex;gap:1rem;margin-bottom:1.5rem}
-.review-search input{flex:1;padding:0.9rem 1.2rem;border:2px solid #e0e0e0;border-radius:12px;font-family:'Cairo',sans-serif;font-size:1rem}
-.review-search input:focus{outline:none;border-color:var(--p)}
-.student-result-card{background:var(--c);border-radius:16px;padding:1.5rem;margin-bottom:1rem;box-shadow:var(--sh);border-right:4px solid var(--a)}
-.student-result-card .student-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:0.8rem;border-bottom:1px solid #eee}
-.student-result-card .student-name{font-size:1.2rem;font-weight:700;color:var(--pd)}
-.student-result-card .student-meta{display:flex;gap:1rem;color:var(--tl);font-size:0.9rem}
-.review-question{background:#f8f9fa;border-radius:10px;padding:1rem;margin-bottom:0.8rem}
-.review-question .rq-text{font-weight:600;margin-bottom:0.5rem}
-.review-question .rq-answer{display:flex;gap:1rem;font-size:0.95rem;flex-wrap:wrap}
-.review-question .rq-answer .correct{color:var(--s);font-weight:700}
-.review-question .rq-answer .wrong{color:var(--d);font-weight:700}
-.result-card{background:var(--c);border-radius:20px;padding:2.5rem;text-align:center;box-shadow:var(--shl);max-width:500px;margin:0 auto}
-.result-icon{font-size:5rem;margin-bottom:1rem}
-.result-title{font-size:1.8rem;font-weight:800;margin-bottom:0.5rem}
-.result-subtitle{color:var(--tl);margin-bottom:1.5rem}
-.result-details{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
-.result-detail{background:#f8f9fa;padding:1rem;border-radius:12px}
-.result-detail .label{font-size:0.85rem;color:var(--tl);margin-bottom:0.3rem}
-.result-detail .value{font-size:1.3rem;font-weight:800;color:var(--pd)}
-.result-detail.pass .value{color:var(--s)}
-.result-detail.fail .value{color:var(--d)}
-.toast-container{position:fixed;top:100px;left:2rem;z-index:1001;display:flex;flex-direction:column;gap:0.5rem}
-.toast{background:var(--c);padding:1rem 1.5rem;border-radius:12px;box-shadow:var(--shl);display:flex;align-items:center;gap:0.8rem;animation:si 0.4s ease;border-right:4px solid var(--s);min-width:280px}
-.toast.error{border-right-color:var(--d)}
-.toast.warning{border-right-color:var(--w)}
-@keyframes si{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
-.toast.hide{animation:so 0.4s ease forwards}
-@keyframes so{to{transform:translateX(-100%);opacity:0}}
-@media(max-width:768px){.landing h1{font-size:2rem}.portal-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.timer{position:relative;top:auto;left:auto;margin-bottom:1rem}.topbar{flex-direction:column;gap:0.5rem;padding:1rem}.main-content{padding:1rem}.exam-nav{flex-direction:column;gap:1rem}}
-.name-entry{max-width:500px;margin:0 auto;text-align:center}
-.name-entry h2{font-size:1.5rem;color:var(--pd);margin-bottom:1rem}
-.name-entry p{color:var(--tl);margin-bottom:2rem}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
-.stat-card{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;padding:1.5rem;border-radius:16px;text-align:center;box-shadow:var(--sh)}
-.stat-card .stat-value{font-size:2.5rem;font-weight:800}
-.stat-card .stat-label{font-size:0.9rem;opacity:0.9}
-.hidden{display:none !important}
-@media print{.topbar,.timer,.exam-nav,.btn{display:none !important}.question-card{page-break-inside:avoid}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; min-height: 100vh; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* Login Section */
+.login-section { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px; }
+.login-card { background: white; border-radius: 16px; padding: 30px; width: 280px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; }
+.login-card:hover { transform: translateY(-5px); }
+.login-card h2 { margin-bottom: 10px; font-size: 20px; }
+.login-card.admin { border-top: 4px solid #e74c3c; }
+.login-card.review { border-top: 4px solid #f39c12; }
+.login-card.student { border-top: 4px solid #3498db; }
+.login-card.result { border-top: 4px solid #27ae60; }
+.login-card input { width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; text-align: center; }
+.login-card button { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; color: white; font-weight: bold; margin-top: 5px; }
+.login-card.admin button { background: #e74c3c; }
+.login-card.review button { background: #f39c12; }
+.login-card.student button { background: #3498db; }
+.login-card.result button { background: #27ae60; }
+.login-card button:hover { opacity: 0.9; }
+
+/* Dashboard */
+.dashboard { display: none; background: white; border-radius: 16px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #eee; }
+.dashboard-header h2 { color: #2c3e50; }
+.logout-btn { background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.logout-btn:hover { background: #c0392b; }
+
+/* Tabs */
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; background: #ecf0f1; color: #2c3e50; font-size: 14px; font-weight: bold; }
+.tab-btn.active { background: #3498db; color: white; }
+.tab-btn:hover { background: #bdc3c7; }
+.tab-btn.active:hover { background: #2980b9; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+th, td { padding: 10px; text-align: right; border-bottom: 1px solid #ddd; }
+th { background: #3498db; color: white; }
+tr:hover { background: #f5f5f5; }
+
+/* Forms */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; }
+.form-group textarea { min-height: 80px; resize: vertical; }
+.btn-primary { background: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
+.btn-primary:hover { background: #2980b9; }
+.btn-success { background: #27ae60; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; }
+.btn-success:hover { background: #219a52; }
+.btn-danger { background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.btn-danger:hover { background: #c0392b; }
+.btn-warning { background: #f39c12; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+
+/* Cards */
+.card { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-right: 4px solid #3498db; }
+.card h3 { margin-bottom: 10px; color: #2c3e50; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+.stat-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; }
+.stat-card h3 { font-size: 28px; margin-bottom: 5px; }
+.stat-card p { font-size: 14px; opacity: 0.9; }
+
+/* Exam Taking */
+.exam-container { display: none; background: white; border-radius: 16px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.timer { position: fixed; top: 20px; left: 20px; background: #e74c3c; color: white; padding: 15px 25px; border-radius: 12px; font-size: 24px; font-weight: bold; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.timer.warning { background: #f39c12; }
+.timer.danger { background: #e74c3c; animation: pulse 1s infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+.question-card { background: #f8f9fa; border-radius: 12px; padding: 25px; margin-bottom: 20px; }
+.question-card h3 { color: #2c3e50; margin-bottom: 15px; font-size: 18px; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { display: flex; align-items: center; padding: 15px; background: white; border: 2px solid #ddd; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+.option:hover { border-color: #3498db; background: #ebf5fb; }
+.option.selected { border-color: #3498db; background: #ebf5fb; }
+.option input { margin-left: 10px; }
+
+.nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+.question-dots { display: flex; justify-content: center; gap: 8px; margin: 20px 0; flex-wrap: wrap; }
+.dot { width: 35px; height: 35px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: bold; }
+.dot.answered { background: #27ae60; color: white; }
+.dot.current { background: #3498db; color: white; }
+
+/* Results */
+.result-display { text-align: center; padding: 40px; }
+.result-display h1 { font-size: 48px; margin-bottom: 20px; }
+.result-display.pass { color: #27ae60; }
+.result-display.fail { color: #e74c3c; }
+
+/* Review */
+.review-item { background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 15px; }
+.review-item.correct { border-right: 4px solid #27ae60; }
+.review-item.wrong { border-right: 4px solid #e74c3c; }
+.review-item h4 { margin-bottom: 10px; }
+.review-answer { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+.review-answer span { padding: 5px 15px; border-radius: 6px; font-size: 14px; }
+.correct-ans { background: #d4edda; color: #155724; }
+.student-ans { background: #f8d7da; color: #721c24; }
+.student-ans.right { background: #d4edda; color: #155724; }
+
+/* Modal */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
+.modal-overlay.show { display: flex; }
+.modal { background: white; border-radius: 16px; padding: 30px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { color: #2c3e50; }
+.close-modal { background: none; border: none; font-size: 24px; cursor: pointer; color: #7f8c8d; }
+
+/* Codes display */
+.codes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 15px; }
+.code-item { background: #ecf0f1; padding: 10px; border-radius: 8px; text-align: center; font-family: monospace; font-size: 14px; }
+.code-item.used { background: #e74c3c; color: white; text-decoration: line-through; }
+
+.alert { padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+.alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+.hidden { display: none !important; }
+
+/* Subject selector */
+.subject-selector { display: flex; gap: 15px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.subject-btn { padding: 15px 30px; border: 2px solid #ddd; border-radius: 12px; background: white; cursor: pointer; font-size: 16px; font-weight: bold; transition: all 0.3s; }
+.subject-btn:hover { border-color: #3498db; background: #ebf5fb; }
+.subject-btn.active { border-color: #3498db; background: #3498db; color: white; }
+.subject-btn.religion { border-color: #27ae60; }
+.subject-btn.religion.active { background: #27ae60; border-color: #27ae60; }
+.subject-btn.math { border-color: #e74c3c; }
+.subject-btn.math.active { background: #e74c3c; border-color: #e74c3c; }
+
+/* Student DB Table */
+.student-db-table { font-size: 13px; }
+.student-db-table th { background: #2c3e50; }
+.student-db-table td { padding: 8px; }
+
+@media (max-width: 768px) {
+  .login-card { width: 100%; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .timer { font-size: 18px; padding: 10px 15px; }
+  .review-answer { flex-direction: column; }
+}
 </style>
 <base target="_blank">
 </head>
 <body>
 
-<!-- LANDING -->
-<div class="landing" id="landingPage">
-<div class="landing-content">
-<div class="school-name">الصف السادس الابتدائي</div>
-<h1>نظام الامتحانات الدينية</h1>
-<p class="subtitle">منصة تفاعلية لإدارة الامتحانات ومراجعتها</p>
-<div class="portal-grid">
-<div class="portal-card admin" onclick="showLogin('admin')">
-<span class="portal-icon">&#9881;&#65039;</span>
-<h3>قسم الإدارة</h3>
-<p>إدخال الأسئلة والتحكم الكامل</p>
-</div>
-<div class="portal-card review" onclick="showLogin('review')">
-<span class="portal-icon">&#9989;</span>
-<h3>قسم المراجعة</h3>
-<p>مراجعة إجابات الطلاب</p>
-</div>
-<div class="portal-card student" onclick="showLogin('student')">
-<span class="portal-icon">&#128221;</span>
-<h3>دخول الامتحان</h3>
-<p>كود دخول مرة واحدة</p>
-</div>
-<div class="portal-card result" onclick="showLogin('result')">
-<span class="portal-icon">&#128202;</span>
-<h3>النتائج</h3>
-<p>الاستعلام بالكود</p>
-</div>
-</div>
-</div>
+<div class="container">
+  <h1 style="text-align:center; color:#2c3e50; margin:20px 0;">📚 نظام امتحانات مدرسة النحولي</h1>
+
+  <!-- Login Section -->
+  <div id="loginSection" class="login-section">
+    <div class="login-card admin">
+      <h2>⚙️ قسم الإدارة</h2>
+      <p style="color:#7f8c8d; margin-bottom:15px;">إدارة الامتحانات والأسئلة</p>
+      <input type="password" id="adminPass" placeholder="كلمة المرور">
+      <button onclick="loginAdmin()">دخول</button>
+    </div>
+    <div class="login-card review">
+      <h2>✅ قسم المراجعة</h2>
+      <p style="color:#7f8c8d; margin-bottom:15px;">مراجعة إجابات الطلاب</p>
+      <input type="password" id="reviewPass" placeholder="كلمة المرور">
+      <button onclick="loginReview()">دخول</button>
+    </div>
+    <div class="login-card student">
+      <h2>📝 دخول الامتحان</h2>
+      <p style="color:#7f8c8d; margin-bottom:15px;">أدخل الرقم السري</p>
+      <input type="text" id="studentSecret" placeholder="الرقم السري">
+      <button onclick="loginStudent()">دخول</button>
+    </div>
+    <div class="login-card result">
+      <h2>📊 الاستعلام عن النتيجة</h2>
+      <p style="color:#7f8c8d; margin-bottom:15px;">أدخل الكود</p>
+      <input type="text" id="resultCodeInput" placeholder="الكود">
+      <button onclick="showResult()">عرض النتيجة</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="dashboard">
+    <div class="dashboard-header">
+      <h2>⚙️ لوحة تحكم الإدارة</h2>
+      <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><h3 id="statExams">0</h3><p>الامتحانات</p></div>
+      <div class="stat-card"><h3 id="statQuestions">0</h3><p>الأسئلة</p></div>
+      <div class="stat-card"><h3 id="statStudents">0</h3><p>الطلاب</p></div>
+      <div class="stat-card"><h3 id="statResults">0</h3><p>النتائج</p></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('examsTab', this)">الامتحانات</button>
+      <button class="tab-btn" onclick="switchTab('questionsTab', this)">الأسئلة</button>
+      <button class="tab-btn" onclick="switchTab('studentsDbTab', this)">قاعدة الطلاب</button>
+      <button class="tab-btn" onclick="switchTab('resultsTab', this)">النتائج</button>
+    </div>
+    <div id="examsTab" class="tab-content active">
+      <div class="subject-selector">
+        <button class="subject-btn religion active" onclick="setAdminSubject('religion', this)">🕌 ديني</button>
+        <button class="subject-btn math" onclick="setAdminSubject('math', this)">🔢 رياضة</button>
+      </div>
+      <button class="btn-success" onclick="openModal('examModal')">+ إضافة امتحان</button>
+      <div id="examsList"></div>
+    </div>
+    <div id="questionsTab" class="tab-content">
+      <div class="subject-selector">
+        <button class="subject-btn religion active" onclick="setAdminSubject('religion', this)">🕌 ديني</button>
+        <button class="subject-btn math" onclick="setAdminSubject('math', this)">🔢 رياضة</button>
+      </div>
+      <button class="btn-success" onclick="openModal('questionModal')">+ إضافة سؤال</button>
+      <div id="questionsList"></div>
+    </div>
+    <div id="studentsDbTab" class="tab-content">
+      <div id="studentsDbList"></div>
+    </div>
+    <div id="resultsTab" class="tab-content">
+      <div id="resultsList"></div>
+    </div>
+  </div>
+
+  <!-- Review Dashboard -->
+  <div id="reviewDashboard" class="dashboard">
+    <div class="dashboard-header">
+      <h2>✅ قسم المراجعة</h2>
+      <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+    </div>
+    <div class="subject-selector">
+      <button class="subject-btn religion active" onclick="setReviewSubject('religion', this)">🕌 ديني</button>
+      <button class="subject-btn math" onclick="setReviewSubject('math', this)">🔢 رياضة</button>
+    </div>
+    <div class="form-group">
+      <label>ابحث عن الطالب (الاسم الثلاثي):</label>
+      <input type="text" id="searchStudentName" placeholder="أدخل اسم الطالب">
+      <button class="btn-primary" onclick="searchStudent()" style="margin-top:10px;">بحث</button>
+    </div>
+    <div id="reviewResults"></div>
+  </div>
+
+  <!-- Student Info Form -->
+  <div id="studentInfoForm" class="exam-container">
+    <h2 style="text-align:center; margin-bottom:20px;">📝 تأكيد معلومات الطالب</h2>
+    <div class="card">
+      <p><strong>الاسم:</strong> <span id="confirmName"></span></p>
+      <p><strong>المرحلة:</strong> <span id="confirmStage"></span></p>
+      <p><strong>الصف:</strong> <span id="confirmGrade"></span></p>
+      <p><strong>الامتحان:</strong> <span id="confirmExam"></span></p>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+      <button class="btn-success" onclick="startExam()">بدء الامتحان</button>
+      <button class="btn-danger" onclick="logout()" style="margin-right:10px;">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- Exam Taking -->
+  <div id="examTaking" class="exam-container">
+    <div class="timer" id="examTimer">00:00</div>
+    <h2 id="examTitle" style="text-align:center; margin-bottom:10px;"></h2>
+    <div class="question-dots" id="questionDots"></div>
+    <div id="questionsContainer"></div>
+    <div class="nav-buttons">
+      <button class="btn-primary" id="prevBtn" onclick="prevQuestion()">السابق</button>
+      <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">التالي</button>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+      <button class="btn-success" onclick="submitExam()">تسليم الامتحان</button>
+    </div>
+  </div>
+
+  <!-- Result Display -->
+  <div id="resultDisplay" class="exam-container">
+    <div class="result-display" id="resultContent"></div>
+    <div style="text-align:center;">
+      <button class="btn-primary" onclick="logout()">العودة للرئيسية</button>
+    </div>
+  </div>
 </div>
 
-<!-- LOGIN MODAL -->
-<div class="modal-overlay" id="loginModal">
-<div class="modal">
-<button class="modal-close" onclick="closeLogin()">&times;</button>
-<h2 id="modalTitle">تسجيل الدخول</h2>
-<p class="modal-subtitle" id="modalSubtitle"></p>
-<div class="error-msg" id="loginError">
-<span>&#9888;&#65039;</span>
-<span id="errorText">كلمة المرور غير صحيحة</span>
-</div>
-<div class="input-group" id="passwordGroup">
-<label for="loginPassword">كلمة المرور</label>
-<input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" onkeypress="if(event.key==='Enter')doLogin()">
-</div>
-<div class="input-group" id="codeGroup" style="display:none;">
-<label for="loginCode">كود الدخول</label>
-<input type="text" id="loginCode" placeholder="أدخل كود الدخول" onkeypress="if(event.key==='Enter')doLogin()">
-</div>
-<button class="btn btn-primary" onclick="doLogin()">
-<span>&#128272;</span> دخول
-</button>
-</div>
-</div>
-
-<!-- ADMIN -->
-<div class="dashboard" id="adminDashboard">
-<div class="topbar">
-<div class="logo">&#9881;&#65039; لوحة الإدارة</div>
-<div class="user-info">
-<span class="user-badge">&#128100; المشرف</span>
-<button class="logout-btn" onclick="logout()">&#128682; خروج</button>
-</div>
-</div>
-<div class="main-content">
-<h1 class="page-title">لوحة التحكم</h1>
-<p class="page-desc">إدارة الامتحانات والأسئلة والطلاب</p>
-<div class="stats-grid">
-<div class="stat-card"><div class="stat-value" id="statExams">0</div><div class="stat-label">الامتحانات</div></div>
-<div class="stat-card"><div class="stat-value" id="statQuestions">0</div><div class="stat-label">الأسئلة</div></div>
-<div class="stat-card"><div class="stat-value" id="statStudents">0</div><div class="stat-label">الطلاب</div></div>
-<div class="stat-card"><div class="stat-value" id="statResults">0</div><div class="stat-label">النتائج</div></div>
-</div>
-<div class="tabs">
-<button class="tab-btn active" onclick="switchTab('exams',this)">&#128203; الامتحانات</button>
-<button class="tab-btn" onclick="switchTab('questions',this)">&#10067; الأسئلة</button>
-<button class="tab-btn" onclick="switchTab('students',this)">&#128104;&#8205;&#127891; الطلاب</button>
-<button class="tab-btn" onclick="switchTab('codes',this)">&#128273; أكواد الدخول</button>
-</div>
-<div class="tab-content active" id="tab-exams">
-<div class="card">
-<div class="card-header">
-<h3><span>&#128203;</span> الامتحانات</h3>
-<button class="btn btn-success btn-sm" onclick="showAddExam()">
-<span>&#10133;</span> إضافة امتحان
-</button>
-</div>
-<div id="examsList"></div>
-</div>
-</div>
-<div class="tab-content" id="tab-questions">
-<div class="card">
-<div class="card-header"><h3><span>&#10067;</span> إضافة سؤال جديد</h3></div>
-<div class="input-group full-width">
-<label>اختر الامتحان</label>
-<select id="qExamSelect"><option value="">-- اختر الامتحان --</option></select>
-</div>
-<div class="input-group full-width">
-<label>نص السؤال</label>
-<input type="text" id="qText" placeholder="اكتب نص السؤال هنا...">
-</div>
-<div class="options-container">
-<div class="option-row">
-<input type="radio" name="correctAnswer" value="0" id="opt0">
-<span class="option-label">أ</span>
-<input type="text" id="optText0" placeholder="الإجابة أ">
-</div>
-<div class="option-row">
-<input type="radio" name="correctAnswer" value="1" id="opt1">
-<span class="option-label">ب</span>
-<input type="text" id="optText1" placeholder="الإجابة ب">
-</div>
-<div class="option-row">
-<input type="radio" name="correctAnswer" value="2" id="opt2">
-<span class="option-label">ج</span>
-<input type="text" id="optText2" placeholder="الإجابة ج">
-</div>
-<div class="option-row">
-<input type="radio" name="correctAnswer" value="3" id="opt3">
-<span class="option-label">د</span>
-<input type="text" id="optText3" placeholder="الإجابة د">
-</div>
-</div>
-<button class="btn btn-primary" style="margin-top:1.5rem;" onclick="addQuestion()">
-<span>&#128190;</span> حفظ السؤال
-</button>
-</div>
-<div class="card">
-<div class="card-header"><h3><span>&#128218;</span> قائمة الأسئلة</h3></div>
-<div id="questionsList"></div>
-</div>
-</div>
-<div class="tab-content" id="tab-students">
-<div class="card">
-<div class="card-header"><h3><span>&#128104;&#8205;&#127891;</span> الطلاب</h3></div>
-<div id="studentsList"></div>
-</div>
-</div>
-<div class="tab-content" id="tab-codes">
-<div class="card">
-<div class="card-header">
-<h3><span>&#128273;</span> أكواد الدخول</h3>
-<button class="btn btn-success btn-sm" onclick="generateCodes()">
-<span>&#127922;</span> توليد أكواد جديدة
-</button>
-</div>
-<div id="codesList"></div>
-</div>
-</div>
-</div>
+<!-- Exam Modal -->
+<div class="modal-overlay" id="examModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>إضافة امتحان جديد</h2>
+      <button class="close-modal" onclick="closeModal('examModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label>المادة:</label>
+      <select id="newExamSubject">
+        <option value="religion">ديني</option>
+        <option value="math">رياضة</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>اسم الامتحان:</label>
+      <input type="text" id="newExamName" placeholder="مثال: امتحان التوحيد">
+    </div>
+    <div class="form-group">
+      <label>المدة (بالدقائق):</label>
+      <input type="number" id="newExamDuration" value="30" min="5">
+    </div>
+    <div class="form-group">
+      <label>عدد الأسئلة:</label>
+      <input type="number" id="newExamQuestions" value="10" min="1">
+    </div>
+    <button class="btn-success" onclick="addExam()">حفظ الامتحان</button>
+  </div>
 </div>
 
-<!-- ADD EXAM MO
+<!-- Question Modal -->
+<div class="modal-overlay" id="questionModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>إضافة سؤال جديد</h2>
+      <button class="close-modal" onclick="closeModal('questionModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label>المادة:</label>
+      <select id="questionSubject" onchange="updateQuestionExamSelect()">
+        <option value="religion">ديني</option>
+        <option value="math">رياضة</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>الامتحان:</label>
+      <select id="questionExam"></select>
+    </div>
+    <div class="form-group">
+      <label>نص السؤال:</label>
+      <textarea id="newQuestionText" placeholder="اكتب السؤال هنا..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>الخيار أ:</label>
+      <input type="text" id="optA" placeholder="الخيار الأول">
+    </div>
+    <div class="form-group">
+      <label>الخيار ب:</label>
+      <input type="text" id="optB" placeholder="الخيار الثاني">
+    </div>
+    <div class="form-group">
+      <label>الخيار ج:</label>
+      <input type="text" id="optC" placeholder="الخيار الثالث">
+    </div>
+    <div class="form-group">
+      <label>الخيار د:</label>
+      <input type="text" id="optD" placeholder="الخيار الرابع">
+    </div>
+    <div class="form-group">
+      <label>الإجابة الصحيحة:</label>
+      <select id="correctAnswer">
+        <option value="0">أ</option>
+        <option value="1">ب</option>
+        <option value="2">ج</option>
+        <option value="3">د</option>
+      </select>
+    </div>
+    <button class="btn-success" onclick="addQuestion()">حفظ السؤال</button>
+  </div>
+</div>
+
+<script>
+// ===================== STUDENTS DATABASE =====================
+var studentsDB = [
+  { secret: "2460", code: "OM11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "عمر رجب النحولي" },
+  { secret: "2461", code: "AS11", stage: "الإعدادية", grade: "الأول الإعدادي", name: "أسيل محمد النحولي" },
+  { secret: "2462", code: "AS22", stage: "الثانوية", grade: "الثاني الثانوي", name: "أسماء محمد النحولي" },
+  { secret: "2463", code: "Mh11", stage: "الثانوية", grade: "الثالث الثانوي", name: "محمود رجب النحولي" },
+  { secret: "2464", code: "Ab11", stage: "الثانوية", grade: "الثالث الثانوي", name: "عبد العظيم" },
+  { secret: "2465", code: "MM11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد محمود العزب" },
+  { secret: "2466", code: "Me11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد هاني عبد العال" },
+  { secret: "2467", code: "Be11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "بلال محمد عبد العزيز" },
+  { secret: "2468", code: "MS11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "مصطفى متولي الشربيني" },
+  { secret: "2469", code: "Mk22", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمود كريم أبو المجد" },
+  { secret: "2470", code: "MR11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد رزق شحاته" },
+  { secret: "2471", code: "Fe11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "فتوح مأمون" },
+  { secret: "2472", code: "No11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "نور طارق الزعفراني" },
+  { secret: "2473", code: "MS22", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "محمد سامح أبو ليله" },
+  { secret: "2474", code: "At11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "أحمد خالد عبد الفتاح" },
+  { secret: "2475", code: "AM11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "أحمد محمود العزب" },
+  { secret: "2476", code: "MA11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "معاذ أحمد حجاب" },
+  { secret: "2477", code: "AL11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "علي حسن خيار" },
+  { secret: "2478", code: "ZA11", stage: "الإعدادية", grade: "الثاني الإعدادي", name: "زياد السيد خالد" },
+  { secret: "2479
